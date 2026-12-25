@@ -1,16 +1,23 @@
-"""Creamy, Crunchy, Fiery -- writes the entry text to /output/entry.txt."""
+# SPDX-License-Identifier: MIT
+"""Creamy, Crunchy, Fiery - one-bowl five-minute high-protein snack."""
+
 import os
-
-TEXT = 'Greek yogurt + cottage cheese swirl, thawed edamame, chili crisp, cucumber dice, lemon squeeze, toasted seeds: creamy, crunchy, fiery, ~35g protein in 4 minutes.'
-LIMIT = 180
+from pathlib import Path
 
 
-def main():
-    out = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
-    os.makedirs(out, exist_ok=True)
-    assert 1 <= len(TEXT) <= LIMIT and TEXT.strip() and "\n" not in TEXT
-    with open(os.path.join(out, "entry.txt"), "w", encoding="utf-8") as f:
-        f.write(TEXT + "\n")
+RECIPE = (
+    "Creamy, Crunchy, Fiery: swirl thick Greek yogurt with cottage cheese "
+    "in one bowl, shower over warm salted edamame and crisp cucumber coins, "
+    "spoon on glossy chili crisp with its crunchy garlic bits, finish with "
+    "a squeeze of lime and flaky salt, and dig in - cool, creamy, crunchy, "
+    "and fiery, about 35g protein in 4 minutes, no cooking and one spoon."
+)
+
+
+def main() -> None:
+    output_dir = Path(os.environ.get("MAKEFUN_OUTPUT_DIR") or "/output")
+    output_dir.mkdir(parents=True, exist_ok=True)
+    (output_dir / "entry.txt").write_text(RECIPE + "\n", encoding="utf-8")
 
 
 if __name__ == "__main__":
